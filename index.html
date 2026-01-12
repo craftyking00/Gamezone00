@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gaming Zone</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+body{
+  background:#0f0f1a;
+  color:white;
+}
+
+/* Header */
+header{
+  background:linear-gradient(90deg,#6a00ff,#00d4ff);
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+  font-weight:bold;
+}
+nav a:hover{color:yellow}
+
+/* Music Button */
+.music-btn{
+  background:#ffcc00;
+  border:none;
+  padding:8px 15px;
+  border-radius:5px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* Hero */
+.hero{
+  height:70vh;
+  background:linear-gradient(to right,#1a1a2e,#16213e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hero-content{
+  background:rgba(0,0,0,0.6);
+  padding:30px;
+  border-radius:10px;
+}
+.hero h2{color:#00d4ff;font-size:36px;}
+
+/* Sections */
+section{padding:40px;text-align:center;}
+h2{color:#00d4ff;margin-bottom:20px}
+
+/* Game Cards */
+.game-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.card{
+  background:#1a1a2e;
+  padding:20px;
+  border-radius:10px;
+  transition:.3s;
+}
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px #6a00ff;
+}
+
+/* Login */
+.login-box{
+  max-width:300px;
+  margin:auto;
+  background:#1a1a2e;
+  padding:20px;
+  border-radius:10px;
+}
+.login-box input{
+  width:100%;
+  padding:8px;
+  margin:10px 0;
+  border:none;
+  border-radius:5px;
+}
+.login-box button{
+  width:100%;
+  padding:8px;
+  border:none;
+  background:#6a00ff;
+  color:white;
+  border-radius:5px;
+}
+
+/* Leaderboard */
+.board{
+  max-width:400px;
+  margin:auto;
+  background:#1a1a2e;
+  padding:20px;
+  border-radius:10px;
+}
+.board li{
+  list-style:none;
+  padding:8px;
+  border-bottom:1px solid #444;
+}
+
+footer{
+  background:black;
+  text-align:center;
+  padding:15px;
+  color:gray;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 Gaming Zone</h1>
+  <nav>
+    <a href="#games">Games</a>
+    <a href="#login">Login</a>
+    <a href="#board">Leaderboard</a>
+    <button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+  </nav>
+</header>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-content">
+    <h2>Welcome Gamer</h2>
+    <p>Play. Compete. Win.</p>
+  </div>
+</div>
+
+<!-- Games Section -->
+<section id="games">
+<h2>Popular Games</h2>
+<div class="game-cards">
+  <div class="card">
+    <h3>Free Fire</h3>
+    <p>Fast-paced battle royale action.</p>
+  </div>
+  <div class="card">
+    <h3>Minecraft</h3>
+    <p>Build and explore endless worlds.</p>
+  </div>
+  <div class="card">
+    <h3>PUBG</h3>
+    <p>Realistic multiplayer shooting game.</p>
+  </div>
+</div>
+</section>
+
+<!-- Login Section -->
+<section id="login">
+<h2>Login</h2>
+<div class="login-box">
+  <input type="text" placeholder="Username">
+  <input type="password" placeholder="Password">
+  <button>Login</button>
+</div>
+</section>
+
+<!-- Leaderboard -->
+<section id="board">
+<h2>🏆 Leaderboard</h2>
+<div class="board">
+  <ol>
+    <li>Player1 - 1200 Points</li>
+    <li>Player2 - 980 Points</li>
+    <li>Player3 - 850 Points</li>
+    <li>Player4 - 700 Points</li>
+  </ol>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Gaming Zone | Designed by You</p>
+</footer>
+
+<script>
+let music = document.getElementById("bgMusic");
+let playing = false;
+
+function toggleMusic(){
+  if(!playing){
+    music.play();
+    playing = true;
+  } else {
+    music.pause();
+    playing = false;
+  }
+}
+</script>
+
+</body>
+</html>
